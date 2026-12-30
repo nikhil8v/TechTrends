@@ -19,6 +19,37 @@ a student or junior developer who is choosing what to learn next.
 the 28 days before. Above 1 means interest is speeding up. It is left empty when the earlier
 period has fewer than 50 stars.
 
+## Key features
+
+- Ranks languages and developer tools by momentum, with a chart of daily stars for each one.
+- Fetches star history from the GitHub API, with retries and rate-limit handling.
+- Can be run again safely: loading uses `MERGE`, so a repeated run creates no duplicates.
+- Checks the data before publishing. If a check fails, the previous results stay live.
+- Runs offline from a saved sample, with no GitHub token or cloud account.
+
+## Technology stack
+
+| Area | Tools |
+|---|---|
+| Language | Python 3.14, SQL |
+| Data | DuckDB locally, with BigQuery and Cloud Storage code for Google Cloud |
+| Dashboard | Streamlit, Altair, pandas |
+| API client | httpx |
+| Quality | pytest, Ruff, GitHub Actions |
+| Packaging and infrastructure | uv, Docker, Terraform (validated, not deployed) |
+
+## Results
+
+Measured on 30 December 2026, on one laptop:
+
+| Measurement | Result |
+|---|---|
+| Repositories loaded | 1,923 of 1,923 |
+| History | 771,683 rows covering 415 days |
+| Time for a full backfill | 6 minutes 43 seconds |
+| Totals compared with GitHub's own counts | 17 of 20 equal, and 3 different by one star |
+| Google Cloud cost and speed | Not measured yet |
+
 ## Architecture
 
 ```mermaid
@@ -30,6 +61,17 @@ flowchart LR
 ```
 
 [More diagrams](docs/architecture.md) show a daily run, the tables and the deployment.
+
+## How a run works
+
+1. **Fetch** star history from GitHub and save the unchanged responses in `data/raw/`.
+2. **Load** the complete days with a `MERGE`, so running twice never creates duplicates.
+3. **Check** the data. Nothing is published if any of these is true:
+   - Fewer than 98% of the expected repositories loaded.
+   - A repository and date pair repeats, or a value is negative.
+   - The newest complete day is more than 3 days old.
+   - The newest day's stars are under half the average of the 28 days before it.
+4. **Publish** the trends in one transaction. If a check fails, the previous results stay live.
 
 ## Quick start
 
@@ -84,17 +126,6 @@ Add `LIMIT=50` to `repos`, `backfill` or `run` for a quick trial.
 | `GOOGLE_CLOUD_PROJECT` | Google Cloud only | The project that owns them |
 | `CODE_VERSION` | Google Cloud only | The Git commit, saved with each run |
 
-## How a run works
-
-1. **Fetch** star history from GitHub and save the unchanged responses in `data/raw/`.
-2. **Load** the complete days with a `MERGE`, so running twice never creates duplicates.
-3. **Check** the data. Nothing is published if any of these is true:
-   - Fewer than 98% of the expected repositories loaded.
-   - A repository and date pair repeats, or a value is negative.
-   - The newest complete day is more than 3 days old.
-   - The newest day's stars are under half the average of the 28 days before it.
-4. **Publish** the trends in one transaction. If a check fails, the previous results stay live.
-
 ## The tracked repository list
 
 `config/languages.yaml` and `config/tools.yaml` say what to track. `make repos` turns them
@@ -135,24 +166,12 @@ a token, copy `.env.example` to `.env` and fill in `GITHUB_TOKEN`.
 
 ## Testing and deployment
 
-- **Tests** use saved GitHub responses and a temporary DuckDB file. Each publishing rule has
+- **64 tests** (`make test`) use saved GitHub responses and a temporary DuckDB file. Each publishing rule has
   a test proving that bad data leaves the previous results in place.
 - **CI** runs the tests, builds the container image and validates the Terraform.
 - **Deployment** is designed to test an image in staging, wait for approval, then release the
   same image to production. GitHub signs in without stored keys. It has never been run.
 - **Alerts** are defined for failed runs, for 26 hours without a success, and for spending.
-
-## Results
-
-Measured on 30 December 2026, on one laptop:
-
-| Measurement | Result |
-|---|---|
-| Repositories loaded | 1,923 of 1,923 |
-| History | 771,683 rows covering 415 days |
-| Time for a full backfill | 6 minutes 43 seconds |
-| Totals compared with GitHub's own counts | 17 of 20 equal, and 3 different by one star |
-| Google Cloud cost and speed | Not measured yet |
 
 ## Main decisions
 
@@ -170,8 +189,11 @@ Measured on 30 December 2026, on one laptop:
 - One very popular repository can change the result for a whole language.
 - The Google Cloud code has been tested only with fake clients.
 
-**Next steps:** deploy to staging, test the BigQuery version with real data, and limit how
-much one repository can affect a language.
+## Future improvements
+
+- Deploy to staging and add a live link.
+- Test the BigQuery version with real data.
+- Limit how much one repository can affect a language.
 
 ## More documents
 
@@ -179,3 +201,7 @@ much one repository can affect a language.
 - [How the GitHub data behaves](docs/source-notes.md)
 - [Runbook](docs/runbook.md)
 - [Google Cloud setup and cost](infra/README.md)
+
+## Licence
+
+[MIT](LICENSE)
