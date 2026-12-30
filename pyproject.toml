@@ -1,0 +1,37 @@
+[project]
+name = "tech-trends"
+version = "0.1.0"
+description = "Shows which languages and developer tools are gaining GitHub stars fastest."
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "altair==6.4.0",
+    "duckdb==2.0.1",
+    "google-cloud-bigquery==3.47.2",
+    "google-cloud-storage==3.18.2",
+    "httpx==0.29.0",
+    "pandas==3.1.2",
+    "python-dotenv==1.2.5",
+    "pyyaml==6.0.5",
+    "streamlit==1.69.0",
+]
+
+[project.scripts]
+tech-trends = "tech_trends.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
+[build-system]
+requires = ["uv_build==0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# Ruff's defaults, plus a rule that every function has type hints.
+extend-select = ["ANN"]

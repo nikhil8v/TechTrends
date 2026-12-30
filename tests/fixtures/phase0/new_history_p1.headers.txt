@@ -1,0 +1,10 @@
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 18:29:15 GMT
+Cache-Control: public, max-age=60, s-maxage=60
+ETag: W/"f26ae4883d3f3bf0071fc2fd9d6e29e2993c01aaff337370d639a88254211fa2"
+x-github-api-version-selected: 2026-03-10
+X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 36
+X-RateLimit-Used: 24
+X-RateLimit-Resource: core
+X-RateLimit-Reset: 1798658344

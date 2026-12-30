@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars, which Git ignores, and fill in your own values.
+project_id           = "your-production-project"
+alert_email          = "you@example.com"
+billing_account      = "000000-000000-000000"
+monthly_budget       = 5 # in your billing account's currency
+github_repository_id = "123456789"
+staging_project_id   = "your-staging-project"

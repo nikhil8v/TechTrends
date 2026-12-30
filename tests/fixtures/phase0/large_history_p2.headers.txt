@@ -1,0 +1,20 @@
+HTTP/1.1 301 Moved Permanently
+Date: Wed, 30 Dec 2026 18:29:13 GMT
+Location: https://api.github.com/repositories/10270250/stargazers/history?page=2
+x-github-api-version-selected: 2026-03-10
+X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 42
+X-RateLimit-Used: 18
+X-RateLimit-Resource: core
+X-RateLimit-Reset: 1798658344
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 18:29:13 GMT
+Cache-Control: public, max-age=60, s-maxage=60
+ETag: W/"983bcd72fca5198c1c09fef9ac04c5eb4cbd7b5f986065201685605ed7aa4a15"
+Link: <https://api.github.com/repositories/10270250/stargazers/history?page=1>; rel="prev", <https://api.github.com/repositories/10270250/stargazers/history?page=3>; rel="next", <https://api.github.com/repositories/10270250/stargazers/history?page=24>; rel="last", <https://api.github.com/repositories/10270250/stargazers/history?page=1>; rel="first"
+x-github-api-version-selected: 2026-03-10
+X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 41
+X-RateLimit-Used: 19
+X-RateLimit-Resource: core
+X-RateLimit-Reset: 1798658344

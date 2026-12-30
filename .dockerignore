@@ -1,0 +1,10 @@
+# Send only what the image needs, so secrets and local data can never end up in it.
+*
+!pyproject.toml
+!uv.lock
+!.streamlit
+!config
+!sql
+!dashboard
+!src
+**/__pycache__

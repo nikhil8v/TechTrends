@@ -1,0 +1,11 @@
+HTTP/1.1 200 OK
+Date: Wed, 30 Dec 2026 18:29:10 GMT
+Cache-Control: public, max-age=60, s-maxage=60
+ETag: W/"a2721cf58a8054d216cdd36ce83b496fecaa53205b7bdeeddbe52491707ee656"
+Link: <https://api.github.com/repositories/1181855926/stargazers/history?page=1>; rel="prev", <https://api.github.com/repositories/1181855926/stargazers/history?page=1>; rel="first"
+x-github-api-version-selected: 2026-03-10
+X-RateLimit-Limit: 60
+X-RateLimit-Remaining: 48
+X-RateLimit-Used: 12
+X-RateLimit-Resource: core
+X-RateLimit-Reset: 1798658344

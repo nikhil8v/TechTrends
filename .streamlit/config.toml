@@ -1,0 +1,10 @@
+[server]
+# Without this, Streamlit asks for an email address the first time it starts.
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# Hide Streamlit's developer buttons and pop-ups from visitors.
+toolbarMode = "viewer"

@@ -1,0 +1,93 @@
+# Deploys to staging, then to production once the owner approves it in GitHub.
+# It is off until the repository variable DEPLOY_ENABLED is "true". See infra/README.md.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Finish one deployment before starting the next.
+concurrency:
+  group: deploy
+
+env:
+  REGION: us-central1
+
+jobs:
+  staging:
+    if: >-
+      vars.DEPLOY_ENABLED == 'true' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: staging
+    permissions:
+      contents: read
+      id-token: write # lets GitHub prove to Google Cloud which workflow this is
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    env:
+      IMAGE: us-central1-docker.pkg.dev/${{ vars.IMAGE_PROJECT }}/tech-trends/app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.DEPLOYER }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+        with:
+          project_id: ${{ vars.PROJECT_ID }}
+      - run: gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build and save the image
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.event.workflow_run.head_sha }}
+          build-args: CODE_VERSION=${{ github.event.workflow_run.head_sha }}
+          provenance: false # it would be stored as an extra version
+          # Reusing the library layer keeps two versions within the free 0.5 GB.
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Deploy to staging
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          gcloud run jobs update pipeline --region "$REGION" --image "$IMAGE@$DIGEST"
+          gcloud run services update dashboard --region "$REGION" --image "$IMAGE@$DIGEST"
+      - name: Run the pipeline on 50 repositories
+        run: gcloud run jobs execute pipeline --region "$REGION" --wait
+
+  production:
+    needs: staging
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production # GitHub waits here for the owner's approval
+    permissions:
+      id-token: write
+    env:
+      IMAGE: us-central1-docker.pkg.dev/${{ vars.IMAGE_PROJECT }}/tech-trends/app
+      DIGEST: ${{ needs.staging.outputs.digest }}
+    steps:
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.DEPLOYER }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+        with:
+          project_id: ${{ vars.PROJECT_ID }}
+      - name: Deploy the image that staging tested
+        run: |
+          gcloud run jobs update pipeline --region "$REGION" --image "$IMAGE@$DIGEST"
+          gcloud run services update dashboard --region "$REGION" --image "$IMAGE@$DIGEST"

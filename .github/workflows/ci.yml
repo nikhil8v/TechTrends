@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Lint and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.14.0"
+          enable-cache: true
+      - run: make setup
+      - run: make lint
+      - run: make test
+
+  image:
+    name: Build the container image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --tag tech-trends .
+      - name: Check that the pipeline starts
+        run: docker run --rm tech-trends python -m tech_trends.cli --help
+      - name: Check that the dashboard starts
+        run: |
+          docker run --detach --publish 8080:8080 tech-trends
+          curl --fail --silent --retry 15 --retry-delay 2 --retry-all-errors \
+            http://localhost:8080/_stcore/health
+
+  terraform:
+    name: Validate Terraform
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+      - run: terraform fmt -check -recursive infra
+      - name: Validate staging
+        run: |
+          terraform -chdir=infra/staging init -backend=false -lockfile=readonly
+          terraform -chdir=infra/staging validate
+      - name: Validate production
+        run: |
+          terraform -chdir=infra/production init -backend=false -lockfile=readonly
+          terraform -chdir=infra/production validate

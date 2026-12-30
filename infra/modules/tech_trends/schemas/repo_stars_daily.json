@@ -1,0 +1,6 @@
+[
+  {"name": "repo_id", "type": "INTEGER", "mode": "REQUIRED"},
+  {"name": "star_date", "type": "DATE", "mode": "REQUIRED"},
+  {"name": "stars_added", "type": "INTEGER", "mode": "REQUIRED"},
+  {"name": "run_id", "type": "STRING", "mode": "REQUIRED"}
+]

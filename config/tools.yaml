@@ -1,0 +1,113 @@
+# The tools we track, grouped by category. Each tool belongs to one category.
+tools:
+  Frontend:
+    - react/react
+    - vuejs/core
+    - angular/angular
+    - sveltejs/svelte
+    - solidjs/solid
+    - vercel/next.js
+    - nuxt/nuxt
+    - withastro/astro
+    - tailwindlabs/tailwindcss
+    - shadcn-ui/ui
+  Backend:
+    - fastapi/fastapi
+    - django/django
+    - pallets/flask
+    - expressjs/express
+    - nestjs/nest
+    - honojs/hono
+    - spring-projects/spring-boot
+    - laravel/framework
+    - rails/rails
+    - gin-gonic/gin
+  Mobile and desktop:
+    - flutter/flutter
+    - react/react-native
+    - expo/expo
+    - ionic-team/ionic-framework
+    - JetBrains/compose-multiplatform
+    - electron/electron
+    - tauri-apps/tauri
+    - dotnet/maui
+  Databases:
+    - postgres/postgres
+    - redis/redis
+    - valkey-io/valkey
+    - mongodb/mongo
+    - duckdb/duckdb
+    - ClickHouse/ClickHouse
+    - cockroachdb/cockroach
+    - supabase/supabase
+    - elastic/elasticsearch
+    - qdrant/qdrant
+  Data engineering:
+    - apache/airflow
+    - dagster-io/dagster
+    - PrefectHQ/prefect
+    - dbt-labs/dbt
+    - apache/spark
+    - apache/kafka
+    - apache/flink
+    - apache/iceberg
+    - pola-rs/polars
+    - pandas-dev/pandas
+  Machine learning and AI:
+    - pytorch/pytorch
+    - tensorflow/tensorflow
+    - scikit-learn/scikit-learn
+    - huggingface/transformers
+    - langchain-ai/langchain
+    - run-llama/llama_index
+    - ollama/ollama
+    - vllm-project/vllm
+    - ggml-org/llama.cpp
+    - mlflow/mlflow
+  Infrastructure:
+    - kubernetes/kubernetes
+    - moby/moby
+    - hashicorp/terraform
+    - opentofu/opentofu
+    - pulumi/pulumi
+    - ansible/ansible
+    - helm/helm
+    - argoproj/argo-cd
+    - traefik/traefik
+    - caddyserver/caddy
+  Monitoring:
+    - grafana/grafana
+    - prometheus/prometheus
+    - open-telemetry/opentelemetry-collector
+    - getsentry/sentry
+    - jaegertracing/jaeger
+    - grafana/loki
+    - netdata/netdata
+    - SigNoz/signoz
+  Testing:
+    - microsoft/playwright
+    - cypress-io/cypress
+    - SeleniumHQ/selenium
+    - puppeteer/puppeteer
+    - vitest-dev/vitest
+    - jestjs/jest
+    - pytest-dev/pytest
+    - grafana/k6
+  Build and code quality:
+    - vitejs/vite
+    - webpack/webpack
+    - evanw/esbuild
+    - astral-sh/uv
+    - astral-sh/ruff
+    - pnpm/pnpm
+    - biomejs/biome
+    - eslint/eslint
+    - prettier/prettier
+    - vercel/turborepo
+  Editors and terminals:
+    - microsoft/vscode
+    - neovim/neovim
+    - zed-industries/zed
+    - helix-editor/helix
+    - ghostty-org/ghostty
+    - tmux/tmux

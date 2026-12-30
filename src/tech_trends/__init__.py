@@ -1,0 +1,1 @@
+"""GitHub tech trends pipeline."""

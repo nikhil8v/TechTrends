@@ -1,0 +1,7 @@
+[
+  {"name": "repo_id", "type": "INTEGER", "mode": "REQUIRED"},
+  {"name": "full_name", "type": "STRING", "mode": "REQUIRED"},
+  {"name": "language", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "tool_category", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "list_version", "type": "INTEGER", "mode": "REQUIRED"}
+]

@@ -1,0 +1,10 @@
+[
+  {"name": "trend_date", "type": "DATE", "mode": "REQUIRED"},
+  {"name": "kind", "type": "STRING", "mode": "REQUIRED"},
+  {"name": "name", "type": "STRING", "mode": "REQUIRED"},
+  {"name": "tool_category", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "stars_added", "type": "INTEGER", "mode": "REQUIRED"},
+  {"name": "stars_28d", "type": "INTEGER", "mode": "NULLABLE"},
+  {"name": "stars_prev_28d", "type": "INTEGER", "mode": "NULLABLE"},
+  {"name": "momentum", "type": "FLOAT", "mode": "NULLABLE"}
+]
